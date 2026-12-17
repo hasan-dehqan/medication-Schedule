@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>جدول زمان‌بندی دارویی پیوند کلیه</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Hero -->
+      <header class="hero">
+        <span class="hero__badge"><i class="hero__dot"></i>برنامه‌ی دارویی روزانه</span>
+        <h1 class="hero__title"><em class="hero__highlight">جدول زمان‌بندی دارویی</em> پیوند کلیه</h1>
+        <p class="hero__text">برنامه‌ی ساعت‌محور، بدون وابستگی به زمان نامنظم وعده‌های غذایی. هر دارو را بعد از مصرف تیک بزنید.</p>
+        <div class="hero__actions">
+          <button class="btn btn--primary" id="resetBtn" type="button">شروع روز جدید</button>
+          <button class="btn btn--ghost" id="printBtn" type="button">چاپ جدول</button>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats" aria-live="polite">
+          <div class="stats__item">
+            <b class="stats__value" id="sDone">—</b>
+            <span class="stats__label">داروی مصرف‌شده امروز</span>
+            <div class="stats__bar"><i class="stats__fill" id="sBar"></i></div>
+          </div>
+          <div class="stats__item">
+            <b class="stats__value" id="sNext">—</b>
+            <span class="stats__label">دوز بعدی</span>
+          </div>
+          <div class="stats__item stats__item--gold">
+            <b class="stats__value" id="sCrit">—</b>
+            <span class="stats__label">ساعت حیاتی در برنامه</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Medication table -->
+      <section class="panel med-table" aria-label="جدول داروها">
+        <div class="med-table__scroll">
+          <table>
+            <thead>
+              <tr>
+                <th class="med-table__cell--check">مصرف شد</th>
+                <th class="med-table__cell--time">ساعت</th>
+                <th>نام دارو</th>
+                <th>مقدار / دوز</th>
+                <th>توصیه و ملاحظات مهم</th>
+                <th class="med-table__cell--del">حذف</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="med-table__empty" id="empty" hidden>
+          <strong>هنوز دارویی در جدول نیست</strong>
+          از فرم پایین، اولین دارو را با ساعت مصرف اضافه کنید.
+        </div>
+      </section>
+
+      <!-- Add form -->
+      <form class="panel add-form" id="addForm" autocomplete="off" novalidate>
+        <h2 class="add-form__title">افزودن داروی جدید به جدول</h2>
+        <div class="add-form__grid">
+          <label class="add-form__field">ساعت مصرف <input class="add-form__input" type="time" id="fTime" required /></label>
+          <label class="add-form__field">نام دارو <input class="add-form__input" type="text" id="fName" required /></label>
+          <label class="add-form__field">مقدار / دوز <input class="add-form__input" type="text" id="fDose" placeholder="مثلاً ۱ عدد" /></label>
+          <label class="add-form__field">توضیحات و نکات مصرف <input class="add-form__input" type="text" id="fNote" /></label>
+        </div>
+        <div class="add-form__footer">
+          <label class="add-form__check"><input type="checkbox" id="fCrit" /> ساعت حیاتی (دقیقاً سر وقت مصرف شود)</label>
+          <button class="btn btn--primary" type="submit">افزودن به جدول داروها</button>
+        </div>
+        <p class="add-form__error" id="err" role="alert"></p>
+      </form>
+
+      <p class="print-note">مقدار و زمان مصرف هر دارو باید مطابق نسخه‌ی پزشک باشد.</p>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

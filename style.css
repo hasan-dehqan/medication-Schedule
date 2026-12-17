@@ -1,0 +1,635 @@
+/* =========================================================
+   1. Reset
+========================================================= */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+/* =========================================================
+   2. Variables
+========================================================= */
+:root {
+  /* Colors */
+  --color-bg: #f6f9f9;
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  --color-line-soft: #f1f5f9;
+  --color-primary: #0f766e;
+  --color-primary-dark: #115e59;
+  --color-primary-soft: #e3f4f1;
+  --color-gold: #f59e0b;
+  --color-gold-deep: #92600a;
+  --color-gold-soft: #fff8e6;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+
+  /* Typography */
+  --font-main: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+
+  /* Radius */
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 99px;
+
+  /* Shadow */
+  --shadow-md: 0 14px 30px -14px rgba(15, 23, 42, 0.18), 0 4px 10px -6px rgba(15, 23, 42, 0.08);
+
+  /* Layout */
+  --container-width: 1000px;
+}
+
+/* =========================================================
+   3. Base
+========================================================= */
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.75;
+  padding: 24px 14px 56px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
+}
+
+.panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+/* =========================================================
+   4. Button
+========================================================= */
+.btn {
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  padding: 11px 24px;
+  font-weight: 700;
+  transition: background-color 0.15s, transform 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 8px 18px -8px rgba(15, 118, 110, 0.6);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.btn--ghost {
+  background-color: var(--color-surface);
+  border-color: var(--color-line);
+}
+
+.btn--ghost:hover {
+  background-color: var(--color-line-soft);
+}
+
+/* =========================================================
+   5. Hero
+========================================================= */
+.hero {
+  background: linear-gradient(135deg, var(--color-primary-soft), var(--color-surface) 60%);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: clamp(20px, 4vw, 36px);
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  color: var(--color-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+}
+
+.hero__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+}
+
+.hero__title {
+  font-size: clamp(1.5rem, 4.5vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.45;
+  margin: 14px 0 6px;
+}
+
+.hero__highlight {
+  font-style: normal;
+  color: var(--color-primary);
+  background: linear-gradient(transparent 62%, rgba(245, 158, 11, 0.35) 62%);
+}
+
+.hero__text {
+  color: var(--color-muted);
+  max-width: 56ch;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* =========================================================
+   6. Stats
+========================================================= */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.stats__item {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.stats__value {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--color-primary);
+}
+
+.stats__item--gold .stats__value {
+  color: var(--color-gold-deep);
+}
+
+.stats__label {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.stats__bar {
+  height: 6px;
+  margin-top: 6px;
+  background-color: var(--color-line);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.stats__fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background-color: var(--color-primary);
+  transition: width 0.25s;
+}
+
+/* =========================================================
+   7. Medication table
+========================================================= */
+.med-table {
+  overflow: hidden;
+}
+
+.med-table__scroll {
+  overflow-x: auto;
+}
+
+.med-table th {
+  background-color: var(--color-line-soft);
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: right;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.med-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: top;
+}
+
+.med-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.med-table__row:hover {
+  background-color: #fafcfc;
+}
+
+.med-table__row--critical,
+.med-table__row--critical:hover {
+  background-color: var(--color-gold-soft);
+}
+
+.med-table__row--critical td:first-child {
+  box-shadow: inset -5px 0 0 var(--color-gold);
+}
+
+.med-table__row--done {
+  opacity: 0.5;
+}
+
+.med-table__row--done .med-table__name,
+.med-table__row--done .med-table__dose {
+  text-decoration: line-through;
+}
+
+.med-table__cell--check {
+  width: 70px;
+  text-align: center;
+}
+
+.med-table__cell--time {
+  width: 120px;
+}
+
+.med-table__cell--del {
+  width: 100px;
+  text-align: center;
+}
+
+.med-table__checkbox {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.med-table__time {
+  display: inline-block;
+  direction: ltr;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--color-line);
+  padding: 3px 12px;
+  border-radius: var(--radius-full);
+}
+
+.med-table__row--critical .med-table__time {
+  background-color: var(--color-gold);
+  color: #3b2a06;
+  box-shadow: 0 3px 8px rgba(245, 158, 11, 0.35);
+}
+
+.med-table__badge {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-gold-deep);
+}
+
+.med-table__name {
+  font-weight: 700;
+}
+
+.med-table__note {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.med-table__btn {
+  border: 0;
+  border-radius: var(--radius-full);
+  padding: 4px 12px;
+  background: none;
+}
+
+.med-table__btn--del {
+  color: var(--color-danger);
+  font-weight: 500;
+}
+
+.med-table__btn--del:hover {
+  background-color: var(--color-danger-soft);
+}
+
+.med-table__btn--yes {
+  background-color: var(--color-danger);
+  color: #fff;
+  font-weight: 700;
+}
+
+.med-table__btn--no {
+  background-color: var(--color-line);
+  font-weight: 700;
+}
+
+.med-table__confirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.med-table__empty {
+  padding: 44px 20px;
+  text-align: center;
+  color: var(--color-muted);
+  border: 0;
+  box-shadow: none;
+}
+
+.med-table__empty strong {
+  display: block;
+  font-size: 1.05rem;
+  color: var(--color-text);
+}
+
+/* =========================================================
+   8. Add form
+========================================================= */
+.add-form {
+  padding: clamp(18px, 3vw, 26px);
+}
+
+.add-form__title {
+  font-size: 1.05rem;
+  color: var(--color-primary);
+  margin-bottom: 14px;
+}
+
+.add-form__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.add-form__field {
+  display: grid;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.add-form__input {
+  width: 100%;
+  padding: 11px 14px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+}
+
+.add-form__input[type='time'] {
+  direction: ltr;
+  text-align: right;
+}
+
+.add-form__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.add-form__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.add-form__check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-gold);
+}
+
+.add-form__error {
+  min-height: 1.3em;
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--color-danger);
+}
+
+.print-note {
+  display: none;
+}
+
+/* =========================================================
+   9. Responsive
+========================================================= */
+@media screen and (max-width: 720px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats__item:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .btn {
+    flex: 1;
+    padding-inline: 14px;
+  }
+
+  /* Table rows turn into cards */
+  .med-table {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .med-table table,
+  .med-table tbody {
+    display: block;
+  }
+
+  .med-table thead {
+    display: none;
+  }
+
+  .med-table tbody {
+    display: grid;
+    gap: 12px;
+  }
+
+  .med-table__row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'check time del'
+      'name name name'
+      'dose dose dose'
+      'note note note';
+    align-items: center;
+    gap: 4px 12px;
+    padding: 14px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+  }
+
+  .med-table__row--critical,
+  .med-table__row--critical:hover {
+    background-color: var(--color-gold-soft);
+    border-color: #f3d28a;
+  }
+
+  .med-table td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .med-table__row--critical td:first-child {
+    box-shadow: none;
+  }
+
+  .med-table__cell--check { grid-area: check; width: auto; }
+  .med-table__cell--time { grid-area: time; width: auto; }
+  .med-table__cell--del { grid-area: del; width: auto; }
+  .med-table__cell--name { grid-area: name; margin-top: 6px; font-size: 1.02rem; }
+  .med-table__cell--dose { grid-area: dose; }
+  .med-table__cell--note { grid-area: note; }
+
+  .med-table td[data-label]::before {
+    content: attr(data-label) ': ';
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+
+  .med-table__badge {
+    display: inline;
+    margin-inline-start: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   10. Print (A4)
+========================================================= */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+    padding: 0;
+    font-size: 11pt;
+  }
+
+  .container {
+    max-width: none;
+    gap: 8mm;
+  }
+
+  .hero {
+    background: none;
+    border: 0;
+    border-bottom: 2px solid #000;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0 0 6px;
+  }
+
+  .hero__title { font-size: 1.5rem; margin: 4px 0; }
+  .hero__highlight { background: none; color: #000; }
+
+  .hero__badge,
+  .hero__text,
+  .hero__actions,
+  .stats,
+  .add-form,
+  .med-table__cell--del {
+    display: none !important;
+  }
+
+  .panel { box-shadow: none; border-radius: 0; }
+  .med-table__scroll { overflow: visible; }
+  .med-table table { border: 1px solid #000; }
+  .med-table th,
+  .med-table td { border: 1px solid #777; padding: 8px 10px; }
+  .med-table th { background-color: #eee; color: #000; }
+  .med-table__row { break-inside: avoid; }
+  .med-table__row--critical { background-color: #f1f1f1; }
+  .med-table__row--critical td:first-child { box-shadow: none; }
+  .med-table__row--done { opacity: 1; }
+  .med-table__row--done .med-table__name,
+  .med-table__row--done .med-table__dose { text-decoration: none; }
+
+  .med-table__checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #000;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  .med-table__row--done .med-table__checkbox { background-color: #000; }
+
+  .med-table__time,
+  .med-table__row--critical .med-table__time {
+    background: none;
+    color: #000;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .med-table__badge { color: #000; }
+  .print-note { display: block; font-size: 0.8rem; color: #444; }
+}
